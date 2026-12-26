@@ -1304,7 +1304,8 @@ function! s:EasyMotion(regexp, direction, visualmode, is_inclusive, ...) " {{{
                     " FIXME: Hmm... I should use filter()
                     " keepjumps call cursor(foldclosed(pos[0]), 0)
                 else
-                    keepjumps call cursor(foldclosedend(pos[0]+1), 0)
+                    let fold_end = foldclosedend(pos[0])
+                    keepjumps call cursor(fold_end, strlen(getline(fold_end)) + 1)
                 endif
             else
                 call add(targets, pos)
